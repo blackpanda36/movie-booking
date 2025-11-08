@@ -83,6 +83,6 @@ public class TheaterService {
 	@Autowired
 	private SeatRepository seatRepository;
 	public List<SeatResponse> getTheaterSeats(int showId){
-		return seatRepository.findAllSeats();
+		return seatRepository.findAllSeats(showId);
 	}
 }

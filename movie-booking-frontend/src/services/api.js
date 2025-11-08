@@ -8,8 +8,8 @@ export const getPopularMovies = async() =>{
     return data;
 };
 
-export const getSeats = async() =>{
-    const response = await fetch(SEAT_URL+"/1");
+export const getSeats = async(showId) =>{
+    const response = await fetch(`${SEAT_URL}/${showId}`);
     const data = await response.json();
     return data;
 }

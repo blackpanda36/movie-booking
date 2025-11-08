@@ -7,18 +7,18 @@ import { useLocation } from "react-router-dom";
 import { postSeats } from "../services/api";
 const SeatLayout = () =>{
     const location = useLocation();
-    // const {showId} = location.state || {};
-    // console.log(showId);
+    const {movieId} = location.state || {};
+    console.log(movieId);
     const [seats ,setSeats ] = useState([]);
     async function fetchSeats() {
-        const data  = await getSeats();
+        const data  = await getSeats(movieId);
         setSeats(data);
     }
     useEffect(() =>{
         fetchSeats();
         const intervel = setInterval(()=>{
             fetchSeats();
-        },50000);
+        },100000);
         return ()=>clearInterval(intervel);
     },[]);
     const [totalPrice , setTotalPrice] = useState(0);
@@ -28,23 +28,34 @@ const SeatLayout = () =>{
         if (selectedSeats.includes(seat.seat_no)) {
       setSelectedSeats(selectedSeats.filter((s) => s !== seat.seat_no));
       setTotalPrice(totalPrice-seat.price);
+     
     } else {
       setSelectedSeats([...selectedSeats, seat.seat_no]);
       setTotalPrice(totalPrice+seat.price);
+     
     }
     }
     //Booking Seat
     const handleBookSeats = async ( ) => {
     try {
         const userId=3;
-        const showId=1;
+        const showId=movieId;
         const requestedSeats= selectedSeats;
         const result = await postSeats(userId, showId, requestedSeats);
         console.log("Booking successful:", result);
         alert("Seats booked successfully!");
+         //removing selected seats
+      setSelectedSeats([]);
+      setTotalPrice(0);
+      fetchSeats();
+    
     } catch (err) {
         console.error(err);
         alert("Failed to book seats");
+         //removing selected seats
+      setSelectedSeats([]);
+      setTotalPrice(0);
+      fetchSeats();
     }
     };
 
